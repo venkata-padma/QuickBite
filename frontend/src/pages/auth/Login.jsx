@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UtensilsCrossed } from "lucide-react";
+import { Eye, EyeOff, UtensilsCrossed } from "lucide-react";
 import { loginSchema } from "../../utils/validation.js";
 import { ROLE_DASHBOARD_PATH } from "../../utils/constants.js";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -16,6 +16,7 @@ export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const [serverError, setServerError] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -68,9 +69,19 @@ export default function Login() {
 
           <Input
             label="Password"
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="••••••••"
             error={errors.password?.message}
+            rightElement={
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="text-muted hover:text-charcoal focus:outline-none"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            }
             {...register("password")}
           />
 

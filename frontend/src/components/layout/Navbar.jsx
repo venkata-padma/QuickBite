@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   Bell,
   Heart,
-  LogOut,
   MapPin,
   Menu,
   ShoppingBag,
@@ -18,7 +17,7 @@ import { ROLE_DASHBOARD_PATH } from "../../utils/constants.js";
 import Button from "../common/Button.jsx";
 
 export default function Navbar() {
-  const { user, isAuthenticated, logout } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const { itemCount } = useCart();
   const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications();
   const navigate = useNavigate();
@@ -31,11 +30,6 @@ export default function Navbar() {
     const city = e.target.value;
     setSelectedCity(city);
     navigate(city === "All Cities" ? "/restaurants" : `/restaurants?city=${encodeURIComponent(city)}`);
-  };
-
-  const handleLogout = async () => {
-    await logout();
-    navigate("/login");
   };
 
   const dashboardPath = user ? ROLE_DASHBOARD_PATH[user.role] : "/";
@@ -153,12 +147,13 @@ export default function Navbar() {
           {(!isAuthenticated || user?.role === "customer") && (
             <Link
               to="/cart"
-              className="relative inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border bg-cream/60 hover:bg-cream text-sm font-semibold text-charcoal"
+              aria-label="Cart"
+              title="Cart"
+              className="relative p-2 rounded-xl border border-border bg-cream/60 hover:bg-cream text-charcoal"
             >
-              <ShoppingBag className="w-4 h-4 text-primary" />
-              <span className="hidden sm:inline">Cart</span>
+              <ShoppingBag className="w-5 h-5 text-primary" />
               {itemCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-primary text-white text-xs font-bold">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-white text-[10px] font-bold flex items-center justify-center">
                   {itemCount}
                 </span>
               )}
@@ -166,22 +161,15 @@ export default function Navbar() {
           )}
 
           {isAuthenticated ? (
-            <div className="hidden md:flex items-center gap-2">
+            <div className="hidden md:flex items-center">
               <Link
                 to={user?.role === "customer" ? "/profile" : dashboardPath}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border bg-white hover:bg-cream text-sm font-medium text-charcoal"
+                aria-label="Profile"
+                title={user.name}
+                className="p-2 rounded-xl border border-border bg-white hover:bg-cream text-charcoal"
               >
-                <User className="w-4 h-4 text-primary" />
-                <span className="max-w-[110px] truncate">{user.name}</span>
+                <User className="w-5 h-5 text-primary" />
               </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="p-2 rounded-xl border border-border bg-white hover:bg-cream text-muted hover:text-charcoal"
-                title="Logout"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
             </div>
           ) : (
             <div className="hidden md:flex items-center gap-2">
@@ -258,9 +246,6 @@ export default function Navbar() {
                   Open Dashboard
                 </Link>
               )}
-              <Button variant="outline" className="w-full" onClick={handleLogout}>
-                Logout
-              </Button>
             </>
           ) : (
             <div className="flex gap-2 pt-2">

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { MapPin, Plus, Trash2, Upload, User } from "lucide-react";
+import { LogOut, MapPin, Plus, Trash2, Upload, User } from "lucide-react";
 import { authService } from "../../services/authService.js";
 import { addressSchema } from "../../utils/validation.js";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -11,8 +12,14 @@ import Button from "../../components/common/Button.jsx";
 import Modal from "../../components/common/Modal.jsx";
 
 export default function Profile() {
-  const { user, setUser } = useAuth();
+  const { user, setUser, logout } = useAuth();
   const { showToast } = useNotifications();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/login");
+  };
 
   const [name, setName] = useState(user?.name || "");
   const [phone, setPhone] = useState(user?.phone || "");
@@ -92,7 +99,13 @@ export default function Profile() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-      <h1 className="font-heading text-3xl font-bold text-charcoal">My Profile</h1>
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="font-heading text-3xl font-bold text-charcoal">My Profile</h1>
+        <Button variant="outline" size="sm" onClick={handleLogout}>
+          <LogOut className="w-4 h-4 text-primary" />
+          Sign Out
+        </Button>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-5 bg-white border border-border rounded-2xl p-6 shadow-sm space-y-5">

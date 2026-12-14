@@ -1,15 +1,38 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus, Star } from "lucide-react";
+import { Minus, Plus, Star } from "lucide-react";
 import { FALLBACK_FOOD_IMAGE } from "../../utils/constants.js";
 import { formatCurrency } from "../../utils/formatCurrency.js";
+import { useCart } from "../../hooks/useCart.js";
+import { useNotifications } from "../../context/NotificationContext.jsx";
 import Button from "../common/Button.jsx";
 
 export default function FoodCard({ food, onAddToCart, adding = false, showRestaurant = true }) {
+  const { cart, updateQuantity } = useCart();
+  const { showToast } = useNotifications();
+  const [updatingQty, setUpdatingQty] = useState(false);
+
   const effectivePrice =
     food.discountPrice !== null && food.discountPrice !== undefined
       ? food.discountPrice
       : food.price;
   const hasDiscount = effectivePrice < food.price;
+
+  const cartItem = (cart?.items || []).find(
+    (item) => (item.food?._id || item.food) === food._id
+  );
+  const cartQuantity = cartItem?.quantity || 0;
+
+  const handleQuantityChange = async (nextQty) => {
+    setUpdatingQty(true);
+    try {
+      await updateQuantity(food._id, nextQty);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Failed to update quantity", "error");
+    } finally {
+      setUpdatingQty(false);
+    }
+  };
 
   return (
     <div className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
@@ -78,15 +101,41 @@ export default function FoodCard({ food, onAddToCart, adding = false, showRestau
             )}
           </div>
 
-          <Button
-            size="sm"
-            disabled={!food.isAvailable || adding}
-            loading={adding}
-            onClick={() => onAddToCart(food)}
-          >
-            <Plus className="w-4 h-4" />
-            Add
-          </Button>
+          {cartQuantity > 0 ? (
+            <div className="inline-flex items-center rounded-xl border border-primary/30 bg-primary/10">
+              <button
+                type="button"
+                disabled={updatingQty || !food.isAvailable}
+                onClick={() => handleQuantityChange(cartQuantity - 1)}
+                className="p-2 text-primary hover:bg-primary/15 rounded-l-xl disabled:opacity-50 transition-colors"
+                aria-label={`Decrease quantity of ${food.name}`}
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <span className="px-2.5 text-sm font-bold text-primary min-w-[26px] text-center">
+                {cartQuantity}
+              </span>
+              <button
+                type="button"
+                disabled={updatingQty || !food.isAvailable || cartQuantity >= 50}
+                onClick={() => handleQuantityChange(cartQuantity + 1)}
+                className="p-2 text-primary hover:bg-primary/15 rounded-r-xl disabled:opacity-50 transition-colors"
+                aria-label={`Increase quantity of ${food.name}`}
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <Button
+              size="sm"
+              disabled={!food.isAvailable || adding}
+              loading={adding}
+              onClick={() => onAddToCart(food)}
+            >
+              <Plus className="w-4 h-4" />
+              Add
+            </Button>
+          )}
         </div>
       </div>
     </div>

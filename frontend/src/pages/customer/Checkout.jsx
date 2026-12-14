@@ -98,23 +98,6 @@ export default function Checkout() {
         setSimModalOrder(order);
         return;
       }
-
-      if (paymentMethod === "RAZORPAY") {
-        const selectedAddr = addresses.find((a) => a._id === selectedAddressId);
-        const result = await paymentService.openRazorpayCheckout({
-          order,
-          prefill: {
-            name: selectedAddr?.fullName || "",
-            contact: selectedAddr?.phone || "",
-          },
-        });
-        if (result.status === "PAID") {
-          showToast("Razorpay payment verified successfully!", "success");
-        } else {
-          showToast("Payment window closed. You can complete payment on the order page.", "info");
-        }
-        navigate(`/orders/${order._id}`);
-      }
     } catch (err) {
       showToast(err.response?.data?.message || "Checkout failed", "error");
     } finally {
@@ -256,12 +239,6 @@ export default function Checkout() {
                   id: "SIMULATED",
                   title: "Simulated Test Payment",
                   desc: "Instant backend-verified test payment gateway",
-                  icon: CreditCard,
-                },
-                {
-                  id: "RAZORPAY",
-                  title: "Razorpay (Test Mode)",
-                  desc: "Requires Razorpay test keys in backend/.env",
                   icon: CreditCard,
                 },
               ].map((opt) => {
