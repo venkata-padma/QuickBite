@@ -18,3 +18,61 @@
     font-family: "Plus Jakarta Sans", sans-serif;
   }
 }
+
+@keyframes qb-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes qb-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.05) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes qb-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-qb-float {
+  animation: qb-float 4.8s ease-in-out infinite;
+}
+
+.animate-qb-float-delayed {
+  animation: qb-float 5.6s ease-in-out 1.2s infinite;
+}
+
+.animate-qb-ken-burns {
+  animation: qb-ken-burns 22s ease-in-out infinite;
+}
+
+.animate-qb-shimmer {
+  background: linear-gradient(90deg, #f7f2ea 25%, #efe6d7 50%, #f7f2ea 75%);
+  background-size: 200% 100%;
+  animation: qb-shimmer 1.6s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-qb-float,
+  .animate-qb-float-delayed,
+  .animate-qb-ken-burns,
+  .animate-qb-shimmer {
+    animation: none !important;
+  }
+}

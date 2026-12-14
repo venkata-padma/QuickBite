@@ -58,6 +58,7 @@ export const foodItemSchema = z.object({
     .optional()
     .transform((val) => (val === "" ? null : val)),
   image: z.string().trim().optional(),
+  videoUrl: z.string().trim().max(500).optional().default(""),
   preparationTime: z.coerce.number().int().min(1).default(20),
   isVeg: z.boolean().default(false),
   isAvailable: z.boolean().default(true),

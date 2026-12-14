@@ -59,6 +59,7 @@ export default function FoodManagement() {
       price: food?.price || "",
       discountPrice: food?.discountPrice ?? "",
       image: food?.image || "",
+      videoUrl: food?.videoUrl || "",
       preparationTime: food?.preparationTime || 20,
       isVeg: food?.isVeg ?? false,
       isAvailable: food?.isAvailable ?? true,
@@ -237,6 +238,11 @@ export default function FoodManagement() {
           </div>
 
           <Input label="Image URL (optional)" placeholder="https://..." {...register("image")} />
+          <Input
+            label="Prep Video Clip URL (optional)"
+            placeholder="/videos/pizza-serve.mp4 or https://..."
+            {...register("videoUrl")}
+          />
 
           <div className="flex flex-wrap gap-4 pt-1 text-sm">
             <label className="flex items-center gap-2">

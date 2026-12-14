@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Star } from "lucide-react";
+import { FALLBACK_FOOD_IMAGE } from "../../utils/constants.js";
 import { restaurantService } from "../../services/restaurantService.js";
 import { authService } from "../../services/authService.js";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -17,7 +18,7 @@ export default function RestaurantDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
-  const { addItem } = useCart();
+  const { addItem, triggerFlyToCart } = useCart();
   const { showToast } = useNotifications();
 
   const [restaurant, setRestaurant] = useState(null);
@@ -88,23 +89,26 @@ export default function RestaurantDetails() {
     });
   }, [foods, selectedCategory, vegOnly, maxPrice, foodSearch]);
 
-  const handleAddToCart = async (food) => {
+  const handleAddToCart = async (food, sourceEl) => {
     if (!isAuthenticated) {
       navigate("/login");
-      return;
+      return { added: false };
     }
     if (user?.role !== "customer") {
       showToast("Please sign in with a customer account to order.", "error");
-      return;
+      return { added: false };
     }
     setAddingId(food._id);
     try {
       const res = await addItem(food._id, 1);
       if (res.added) {
+        triggerFlyToCart(sourceEl, food.image || FALLBACK_FOOD_IMAGE);
         showToast(`${food.name} added to cart`, "success");
       }
+      return res;
     } catch (err) {
       showToast(err.response?.data?.message || "Unable to add item", "error");
+      return { added: false };
     } finally {
       setAddingId(null);
     }

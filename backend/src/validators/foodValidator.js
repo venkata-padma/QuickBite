@@ -46,6 +46,7 @@ export const foodSchema = z.object({
   price: z.coerce.number().min(1, "Price must be at least 1").max(100000),
   discountPrice: z.coerce.number().min(0).max(100000).nullable().optional(),
   image: z.string().trim().optional().default(""),
+  videoUrl: z.string().trim().max(500).optional().default(""),
   isVeg: z.boolean().optional().default(false),
   isAvailable: z.boolean().optional().default(true),
   isPopular: z.boolean().optional().default(false),

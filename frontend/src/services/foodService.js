@@ -5,6 +5,10 @@ export const foodService = {
     const { data } = await api.get("/foods", { params });
     return data.data;
   },
+  getFoodById: async (id) => {
+    const { data } = await api.get(`/foods/${id}`);
+    return data.data.food;
+  },
   getMyFoods: async () => {
     const { data } = await api.get("/foods/owner/me");
     return data.data.foods;

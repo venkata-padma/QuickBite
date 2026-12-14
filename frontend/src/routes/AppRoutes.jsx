@@ -14,6 +14,7 @@ import ForgotPassword from "../pages/auth/ForgotPassword.jsx";
 import Home from "../pages/customer/Home.jsx";
 import Restaurants from "../pages/customer/Restaurants.jsx";
 import RestaurantDetails from "../pages/customer/RestaurantDetails.jsx";
+import FoodDetails from "../pages/customer/FoodDetails.jsx";
 import Cart from "../pages/customer/Cart.jsx";
 import Checkout from "../pages/customer/Checkout.jsx";
 import MyOrders from "../pages/customer/MyOrders.jsx";
@@ -47,6 +48,7 @@ export default function AppRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/restaurants" element={<Restaurants />} />
         <Route path="/restaurants/:id" element={<RestaurantDetails />} />
+        <Route path="/foods/:id" element={<FoodDetails />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

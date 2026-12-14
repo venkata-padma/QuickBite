@@ -40,6 +40,11 @@ const foodSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    videoUrl: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     isVeg: {
       type: Boolean,
       default: false,

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import { SlidersHorizontal } from "lucide-react";
+import { EASE_PREMIUM } from "../../components/animations/MotionPrimitives.jsx";
 import { restaurantService } from "../../services/restaurantService.js";
 import { authService } from "../../services/authService.js";
 import { CUISINE_FILTERS } from "../../utils/constants.js";
@@ -161,23 +163,33 @@ export default function Restaurants() {
 
         <div className="flex items-center gap-2 overflow-x-auto pt-1">
           <SlidersHorizontal className="w-4 h-4 text-muted shrink-0 mr-1" />
-          {CUISINE_FILTERS.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => {
-                setCuisine(c);
-                setPage(1);
-              }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${
-                cuisine === c
-                  ? "bg-primary text-white border-primary"
-                  : "bg-cream/60 text-charcoal border-border hover:bg-cream"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
+          {CUISINE_FILTERS.map((c) => {
+            const active = cuisine === c;
+            return (
+              <button
+                key={c}
+                type="button"
+                onClick={() => {
+                  setCuisine(c);
+                  setPage(1);
+                }}
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-colors ${
+                  active
+                    ? "text-white border-primary"
+                    : "bg-cream/60 text-charcoal border-border hover:bg-cream"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="restaurants-cuisine-pill"
+                    transition={{ duration: 0.25, ease: EASE_PREMIUM }}
+                    className="absolute inset-0 rounded-full bg-primary"
+                  />
+                )}
+                <span className="relative z-10">{c}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

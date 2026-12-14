@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UtensilsCrossed } from "lucide-react";
+import { EASE_PREMIUM } from "../../components/animations/MotionPrimitives.jsx";
 import { registerSchema } from "../../utils/validation.js";
 import { ROLE_DASHBOARD_PATH } from "../../utils/constants.js";
 import { useAuth } from "../../hooks/useAuth.js";
@@ -44,7 +46,12 @@ export default function Register() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center px-4 py-12 bg-cream">
-      <div className="w-full max-w-lg bg-white border border-border rounded-2xl p-6 sm:p-8 shadow-sm">
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.4, ease: EASE_PREMIUM }}
+        className="w-full max-w-lg bg-white border border-border rounded-2xl p-6 sm:p-8 shadow-sm"
+      >
         <div className="flex items-center gap-2.5 mb-6">
           <div className="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center">
             <UtensilsCrossed className="w-5 h-5" />
@@ -134,7 +141,7 @@ export default function Register() {
             Sign in
           </Link>
         </p>
-      </div>
+      </motion.div>
     </div>
   );
 }

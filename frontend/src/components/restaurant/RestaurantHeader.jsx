@@ -1,6 +1,8 @@
+import { motion } from "framer-motion";
 import { Clock, Heart, MapPin, Star } from "lucide-react";
 import { FALLBACK_RESTAURANT_BANNER } from "../../utils/constants.js";
 import { formatCurrency } from "../../utils/formatCurrency.js";
+import { EASE_PREMIUM } from "../animations/MotionPrimitives.jsx";
 
 export default function RestaurantHeader({
   restaurant,
@@ -10,21 +12,29 @@ export default function RestaurantHeader({
   if (!restaurant) return null;
 
   return (
-    <div className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm">
-      <div className="relative h-52 sm:h-64 bg-cream">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: EASE_PREMIUM }}
+      className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm"
+    >
+      <div className="relative h-56 sm:h-72 bg-cream overflow-hidden">
         <img
           src={restaurant.banner || FALLBACK_RESTAURANT_BANNER}
           alt={restaurant.name}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/25 to-transparent" />
         <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-end justify-between gap-4">
           <div className="flex items-center gap-4">
             {restaurant.logo && (
-              <img
+              <motion.img
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.35, ease: EASE_PREMIUM }}
                 src={restaurant.logo}
                 alt={`${restaurant.name} logo`}
-                className="w-16 h-16 rounded-xl object-cover border-2 border-white bg-white shadow"
+                className="w-16 h-16 rounded-xl object-cover border-2 border-white bg-white shadow-md"
               />
             )}
             <div className="text-white">
@@ -49,16 +59,17 @@ export default function RestaurantHeader({
           </div>
 
           {onToggleWishlist && (
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.9 }}
               onClick={() => onToggleWishlist(restaurant._id)}
-              className="px-3.5 py-2 rounded-xl bg-white text-charcoal text-xs font-semibold inline-flex items-center gap-1.5 shadow hover:bg-cream"
+              className="px-3.5 py-2 rounded-xl bg-white text-charcoal text-xs font-semibold inline-flex items-center gap-1.5 shadow hover:bg-cream transition-colors"
             >
               <Heart
                 className={`w-4 h-4 ${isWishlisted ? "fill-primary text-primary" : "text-muted"}`}
               />
               {isWishlisted ? "Saved" : "Save"}
-            </button>
+            </motion.button>
           )}
         </div>
       </div>
@@ -90,6 +101,6 @@ export default function RestaurantHeader({
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

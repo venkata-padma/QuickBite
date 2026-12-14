@@ -165,6 +165,7 @@ const seedDatabase = async () => {
       discountPrice: 269,
       image:
         "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80",
+      videoUrl: "/videos/curry-wok.mp4",
       isVeg: true,
       isPopular: true,
       rating: 4.8,
@@ -178,6 +179,7 @@ const seedDatabase = async () => {
       price: 349,
       image:
         "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80",
+      videoUrl: "/videos/curry-wok.mp4",
       isVeg: false,
       isPopular: true,
       rating: 4.9,
@@ -192,6 +194,7 @@ const seedDatabase = async () => {
       discountPrice: 349,
       image:
         "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80",
+      videoUrl: "/videos/pizza-serve.mp4",
       isVeg: true,
       isPopular: true,
       rating: 4.7,
@@ -205,6 +208,7 @@ const seedDatabase = async () => {
       price: 229,
       image:
         "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=80",
+      videoUrl: "/videos/dessert.mp4",
       isVeg: true,
       isPopular: true,
       rating: 4.8,

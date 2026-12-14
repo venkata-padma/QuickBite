@@ -1,6 +1,8 @@
+import { motion } from "framer-motion";
 import RestaurantCard from "./RestaurantCard.jsx";
 import Loader from "../common/Loader.jsx";
 import EmptyState from "../common/EmptyState.jsx";
+import { fadeInUp, staggerContainer } from "../animations/MotionPrimitives.jsx";
 
 export default function RestaurantList({
   restaurants = [],
@@ -19,15 +21,21 @@ export default function RestaurantList({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <motion.div
+      variants={staggerContainer}
+      initial="hidden"
+      animate="visible"
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+    >
       {restaurants.map((restaurant) => (
-        <RestaurantCard
-          key={restaurant._id}
-          restaurant={restaurant}
-          isWishlisted={wishlistIds.includes(restaurant._id)}
-          onToggleWishlist={onToggleWishlist}
-        />
+        <motion.div key={restaurant._id} variants={fadeInUp}>
+          <RestaurantCard
+            restaurant={restaurant}
+            isWishlisted={wishlistIds.includes(restaurant._id)}
+            onToggleWishlist={onToggleWishlist}
+          />
+        </motion.div>
       ))}
-    </div>
+    </motion.div>
   );
 }

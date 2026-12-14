@@ -1,6 +1,7 @@
-import { createContext, useCallback, useEffect, useState } from "react";
+import { createContext, useCallback, useEffect, useRef, useState } from "react";
 import { orderService } from "../services/orderService.js";
 import { useAuth } from "../hooks/useAuth.js";
+import AddToCartAnimation from "../components/animations/AddToCartAnimation.jsx";
 
 export const CartContext = createContext(null);
 
@@ -14,6 +15,10 @@ export function CartProvider({ children }) {
   const [cartState, setCartState] = useState(EMPTY_CART);
   const [loading, setLoading] = useState(false);
   const [replacePrompt, setReplacePrompt] = useState(null);
+
+  const cartIconRef = useRef(null);
+  const [flyingItems, setFlyingItems] = useState([]);
+  const [cartBounceKey, setCartBounceKey] = useState(0);
 
   const fetchCart = useCallback(async () => {
     if (!isAuthenticated || user?.role !== "customer") {
@@ -34,6 +39,49 @@ export function CartProvider({ children }) {
   useEffect(() => {
     fetchCart();
   }, [fetchCart]);
+
+  const triggerCartBounce = useCallback(() => {
+    setCartBounceKey((prev) => prev + 1);
+  }, []);
+
+  const triggerFlyToCart = useCallback(
+    (sourceEl, image) => {
+      const targetEl = cartIconRef.current;
+      if (!sourceEl || !targetEl) {
+        triggerCartBounce();
+        return;
+      }
+
+      const startRect = sourceEl.getBoundingClientRect();
+      const targetRect = targetEl.getBoundingClientRect();
+
+      if (targetRect.width === 0 && targetRect.height === 0) {
+        triggerCartBounce();
+        return;
+      }
+
+      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const entry = {
+        id,
+        image,
+        startX: startRect.left + startRect.width / 2,
+        startY: startRect.top + startRect.height / 2,
+        targetX: targetRect.left + targetRect.width / 2,
+        targetY: targetRect.top + targetRect.height / 2,
+      };
+
+      setFlyingItems((prev) => [...prev, entry]);
+
+      setTimeout(() => {
+        triggerCartBounce();
+      }, 540);
+
+      setTimeout(() => {
+        setFlyingItems((prev) => prev.filter((item) => item.id !== id));
+      }, 720);
+    },
+    [triggerCartBounce]
+  );
 
   const addItem = async (foodId, quantity = 1, replaceCart = false) => {
     try {
@@ -58,7 +106,11 @@ export function CartProvider({ children }) {
 
   const confirmReplaceCart = async () => {
     if (!replacePrompt) return;
-    return addItem(replacePrompt.foodId, replacePrompt.quantity, true);
+    const res = await addItem(replacePrompt.foodId, replacePrompt.quantity, true);
+    if (res?.added) {
+      triggerCartBounce();
+    }
+    return res;
   };
 
   const cancelReplaceCart = () => setReplacePrompt(null);
@@ -66,6 +118,7 @@ export function CartProvider({ children }) {
   const updateQuantity = async (foodId, quantity) => {
     const data = await orderService.updateCartItem(foodId, quantity);
     setCartState(data);
+    triggerCartBounce();
   };
 
   const removeItem = async (foodId) => {
@@ -91,6 +144,10 @@ export function CartProvider({ children }) {
         itemCount,
         loading,
         replacePrompt,
+        cartIconRef,
+        cartBounceKey,
+        triggerFlyToCart,
+        triggerCartBounce,
         fetchCart,
         addItem,
         confirmReplaceCart,
@@ -101,6 +158,7 @@ export function CartProvider({ children }) {
       }}
     >
       {children}
+      <AddToCartAnimation flyingItems={flyingItems} />
     </CartContext.Provider>
   );
 }

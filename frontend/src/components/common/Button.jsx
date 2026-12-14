@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 export default function Button({
   children,
   variant = "primary",
@@ -12,12 +14,12 @@ export default function Button({
     "inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60 disabled:cursor-not-allowed";
 
   const variants = {
-    primary: "bg-primary text-white hover:bg-primary/90",
-    secondary: "bg-secondary text-white hover:bg-secondary/90",
+    primary: "bg-primary text-white hover:bg-primary/90 shadow-sm",
+    secondary: "bg-secondary text-white hover:bg-secondary/90 shadow-sm",
     outline: "bg-white text-charcoal border border-border hover:bg-cream",
     ghost: "bg-transparent text-charcoal hover:bg-cream",
-    success: "bg-success text-white hover:bg-success/90",
-    danger: "bg-red-600 text-white hover:bg-red-700",
+    success: "bg-success text-white hover:bg-success/90 shadow-sm",
+    danger: "bg-red-600 text-white hover:bg-red-700 shadow-sm",
   };
 
   const sizes = {
@@ -26,10 +28,15 @@ export default function Button({
     lg: "text-base px-5 py-3",
   };
 
+  const isDisabled = disabled || loading;
+
   return (
-    <button
+    <motion.button
       type={type}
-      disabled={disabled || loading}
+      disabled={isDisabled}
+      whileHover={isDisabled ? undefined : { y: -1 }}
+      whileTap={isDisabled ? undefined : { scale: 0.97 }}
+      transition={{ duration: 0.14 }}
       className={`${base} ${variants[variant] || variants.primary} ${sizes[size] || sizes.md} ${className}`}
       {...props}
     >
@@ -37,6 +44,6 @@ export default function Button({
         <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
       )}
       {children}
-    </button>
+    </motion.button>
   );
 }

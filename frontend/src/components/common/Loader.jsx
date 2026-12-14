@@ -5,13 +5,16 @@ export default function Loader({ label = "Loading...", fullScreen = false, count
         {Array.from({ length: count }).map((_, idx) => (
           <div
             key={idx}
-            className="bg-white border border-border rounded-2xl overflow-hidden animate-pulse"
+            className="bg-white border border-border rounded-2xl overflow-hidden shadow-sm"
           >
-            <div className="h-44 bg-cream" />
+            <div className="aspect-[16/10] animate-qb-shimmer" />
             <div className="p-4 space-y-3">
-              <div className="h-4 bg-cream rounded w-2/3" />
-              <div className="h-3 bg-cream rounded w-1/2" />
-              <div className="h-3 bg-cream rounded w-1/3" />
+              <div className="h-4 rounded-lg animate-qb-shimmer w-2/3" />
+              <div className="h-3 rounded-lg animate-qb-shimmer w-1/2" />
+              <div className="pt-2 border-t border-border flex justify-between">
+                <div className="h-3 rounded-lg animate-qb-shimmer w-1/4" />
+                <div className="h-3 rounded-lg animate-qb-shimmer w-1/4" />
+              </div>
             </div>
           </div>
         ))}
